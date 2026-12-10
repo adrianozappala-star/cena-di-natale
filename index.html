@@ -236,8 +236,8 @@ function render(){
   nextB.textContent=st==="note"?"Invia l'ordine ✓":"Avanti ›";
   if(st==="nome"){
     scr.innerHTML=`<div class="intro"><h1>Cena di Natale</h1><p class="sub">Scegli il tuo menù per il ristorante <b>U Sicilianu</b>.<br>Tocca i piatti che desideri, è facilissimo!</p></div>
-    <label class="big" for="nome">Come ti chiami? (nome e cognome)</label>
-    <input type="text" id="nome" autocomplete="name" placeholder="Es. Giuseppe Rossi" value="${esc(S.nome)}">`;
+    <label class="big" for="nome">Come ti chiami?</label>
+    <input type="text" id="nome" autocomplete="name" placeholder="Es. Giuseppe" value="${esc(S.nome)}">`;
     const i=document.getElementById("nome");
     i.addEventListener("input",()=>{S.nome=i.value;check()});
   } else if(st==="anti"){
@@ -276,7 +276,7 @@ function render(){
 }
 function check(){
   const st=STEPS[S.step];
-  nextB.disabled = st==="nome" ? S.nome.trim().split(/\s+/).length<2 : (st in NONE ? !S[st] : false);
+  nextB.disabled = st==="nome" ? S.nome.trim().length<1 : (st in NONE ? !S[st] : false);
 }
 nextB.onclick=async()=>{
   if(STEPS[S.step]==="note") return send();
